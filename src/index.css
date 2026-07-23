@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background-primary: var(--background-primary);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-card: var(--background-card);
+  
+  --color-primary-blue: var(--primary-blue);
+  --color-secondary-blue: var(--secondary-blue);
+  
+  --color-accent-cyan: var(--cyan-accent);
+  --color-accent-purple: var(--purple-accent);
+  --color-accent-green: var(--green-accent);
+  --color-accent-orange: var(--orange-accent);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  
+  --color-border-primary: var(--border-primary);
+  --color-border-highlight: var(--border-highlight);
+  
+  --shadow-blue-glow: var(--shadow-blue);
+  
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Dark Mode Variables */
+    --background-primary: #020817;
+    --background-secondary: #06101f;
+    --background-card: #0a1424;
+    --background-card-hover: #0d1b30;
+
+    --primary-blue: #2477ff;
+    --secondary-blue: #3b82f6;
+    --light-blue: #60a5fa;
+    --cyan-accent: #22d3ee;
+    --purple-accent: #8b5cf6;
+    --green-accent: #22c55e;
+    --orange-accent: #f59e0b;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --border-primary: rgba(148, 163, 184, 0.18);
+    --border-highlight: rgba(59, 130, 246, 0.45);
+
+    --shadow-blue: 0 0 30px rgba(37, 119, 255, 0.18);
+  }
+
+  .light {
+    /* Light Mode Variables */
+    --background-primary: #f4f7fb;
+    --background-secondary: #ffffff;
+    --background-card: #ffffff;
+    --background-card-hover: #f8fbff;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --border-primary: rgba(15, 23, 42, 0.12);
+    --border-highlight: rgba(37, 99, 235, 0.35);
+
+    --primary-blue: #2563eb;
+    --secondary-blue: #3b82f6;
+    --light-blue: #60a5fa; /* Re-use or adapt */
+    --cyan-accent: #0891b2;
+    --purple-accent: #7c3aed;
+    --green-accent: #16a34a;
+    --orange-accent: #d97706;
+
+    --shadow-blue: 0 12px 35px rgba(15, 23, 42, 0.08);
+  }
+
+  body {
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition-property: color, background-color, border-color;
+    transition-duration: 300ms;
+  }
+
+  html.dark body {
+    background: 
+      radial-gradient(circle at 65% 15%, rgba(37, 119, 255, 0.14), transparent 28%),
+      radial-gradient(circle at 20% 40%, rgba(30, 64, 175, 0.08), transparent 24%),
+      linear-gradient(180deg, #020817 0%, #030b18 55%, #020817 100%);
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  html.light body {
+    background: 
+      radial-gradient(circle at 65% 15%, rgba(37, 99, 235, 0.08), transparent 28%),
+      linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  /* Pattern overlay for background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(var(--border-primary) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.2;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .portfolio-card {
+    @apply relative overflow-hidden rounded-2xl border border-border-primary transition-all duration-300 ease-in-out;
+  }
+
+  .dark .portfolio-card {
+    background: var(--background-card);
+    background: linear-gradient(145deg, rgba(15, 28, 48, 0.96), rgba(7, 17, 32, 0.96));
+  }
+
+  .light .portfolio-card {
+    background: var(--background-card);
+    box-shadow: var(--shadow-blue);
+  }
+
+  .portfolio-card:hover {
+    @apply -translate-y-1 border-border-highlight;
+    box-shadow: var(--shadow-blue);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--text-gradient);
+  }
+  
+  .dark .text-gradient {
+    background-image: linear-gradient(90deg, #1f75ff, #4da3ff);
+  }
+
+  .light .text-gradient {
+    background-image: linear-gradient(90deg, #2563eb, #60a5fa);
+  }
+}
+
+/* Utilities */
+.scroll-mt-24 {
+  scroll-margin-top: 6rem;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(-14px);
+  }
+
+  50% {
+    transform: translateY(-22px);
+  }
+}
+
+.hero-character-wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 560px;
+  overflow: visible;
+}
+
+.hero-character-image {
+  width: min(100%, 430px);
+  height: auto;
+  max-height: 590px;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateY(-14px);
+  filter:
+    drop-shadow(0 20px 30px rgba(0, 0, 0, 0.32))
+    drop-shadow(0 0 22px rgba(34, 211, 238, 0.22));
+  animation: heroFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-character-image {
+    animation: none;
+  }
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+  .hero-character-image {
+    width: min(100%, 360px);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .hero-character-wrapper {
+    min-height: auto;
+  }
+  .hero-character-image {
+    width: clamp(70%, 100%, 300px);
+  }
+}
+
+
+.hero-character-video {
+  display: block;
+  width: min(100%, 430px);
+  height: auto;
+  max-height: 590px;
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  filter:
+    drop-shadow(0 20px 30px rgba(0, 0, 0, 0.32))
+    drop-shadow(0 0 22px rgba(34, 211, 238, 0.22));
+}
+
+@media (max-width: 1024px) {
+  .hero-character-video {
+    width: min(100%, 360px);
+    max-height: 520px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-character-wrapper {
+    min-height: auto;
+    margin-top: 24px;
+  }
+
+  .hero-character-video {
+    width: min(76vw, 300px);
+    max-height: none;
+  }
+}
+
